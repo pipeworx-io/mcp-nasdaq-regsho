@@ -1,0 +1,22 @@
+[
+  {
+    "name": "nasdaq_regsho_threshold_list",
+    "description": "Nasdaq Regulation SHO threshold securities list for one trading date, read live from Nasdaq Trader (the securities with persistent fails to deliver that the day's list names). Returns every listed symbol with security name, market category, the Reg SHO threshold flag and, from the years it was published, the Rule 3210 flag. Answers \"was XYZ on the Nasdaq threshold list on 2010-01-04\", \"what was on the threshold list on 2026-12-04\". Archive runs from 2005. Weekends, market holidays, future dates and dates before the archive have no list: the tool says so plainly (found: false, reason no_list_for_date) rather than returning an empty list. Pass `symbol` to check one ticker against that date. Example: nasdaq_regsho_threshold_list({ date: \"2010-01-04\" }); nasdaq_regsho_threshold_list({ date: \"2026-12-04\", symbol: \"AAPD\" }). Keyless.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "Trading date, YYYY-MM-DD (or YYYYMMDD)"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Optional ticker to check against that date's list"
+        }
+      },
+      "required": [
+        "date"
+      ]
+    }
+  }
+]
